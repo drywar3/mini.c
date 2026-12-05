@@ -7,8 +7,6 @@ bin_dir ?= $(pwd)/bin
 c_compiler ?= clang
 cc_compiler ?= clang++
 
-
-
 all:
 	@printf "[lib] mini.c\n"
 	@cd $(pwd)/src && make -s src="$(pwd)/src" includes="$(includes)" build_dir="$(build_dir)" bin_dir="$(bin_dir)"\

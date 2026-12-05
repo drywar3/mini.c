@@ -23,6 +23,19 @@ bool mini_fs_path_is_directory(const char *filepath);
 bool mini_fs_path_is_file(const char *filepath);
 bool mini_fs_path_is_symlink(const char *filepath);
 
+#if defined(MINI_SHORT_NAMES)
+    #define exists mini_fs_exists
+    #define read_whole_file mini_fs_read_entire_file
+    #define write_to_file mini_fs_write_buffer_to_file
+    #define canonicalize mini_fs_canonicalize
+    #define canonicalize_into mini_fs_canonicalize_into
+    #define path_parent mini_fs_path_parent
+    #define path_is_file mini_fs_path_is_file
+    #define path_is_directory mini_fs_path_is_directory
+    #define path_is_symlink mini_fs_path_is_symlink
+    #define path_with_extension mini_fs_path_with_extension
+#endif
+
 #if defined(__cplusplus)
 }
 #endif

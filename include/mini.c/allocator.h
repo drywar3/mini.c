@@ -75,6 +75,23 @@ void *mini_allocator_realloc (Mini_Allocator allocator, void *old_ptr,
 void mini_allocator_free (Mini_Allocator allocator, void *ptr,
                           Mini_SourceLocation srcloc);
 
+#if defined(MINI_SHORT_NAMES)
+    #define Allocator Mini_Allocator
+    #define AllocProcedure Mini_AllocProcedure
+    #define ReallocProcedure Mini_ReallocProcedure
+    #define FreeProcedure Mini_FreeProcedure
+
+    #define create_allocator mini_create_allocator
+    #define allocator_alloc mini_allocator_alloc
+    #define allocator_realloc mini_allocator_realloc
+    #define allocator_free mini_allocator_free
+
+    #define ALLOC MINI_ALLOC
+    #define FREE MINI_FREE
+    #define FREE_MANY MINI_FREE_MANY
+    #define REALLOC MINI_REALLOC
+#endif
+
 #if defined(__cplusplus)
 }
 #endif

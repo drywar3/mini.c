@@ -17,5 +17,5 @@ all: $(objects)
 	@printf "[%s] %-10s %s\n" $(c_compiler) "shared" $(target)
 
 $(build_dir)/%.o: $(src)/%.cpp
-	@$(cc_compiler) -c $^ -o $@ -I$(includes)
+	@$(cc_compiler) -c $^ -o $@ -I$(includes) -std=c++23
 	@printf "[%s] %-10s %s\n" $(c_compiler) "object" $@

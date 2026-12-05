@@ -43,6 +43,25 @@ Mini_String mini_sv_to_string(Mini_StringView sv, Mini_Allocator allocator);
 
 Mini_StringView mini_string_substr(Mini_String string, usize n, usize count);
 
+#if defined(MINI_SHORT_NAMES)
+    #define sv_init mini_sv_init
+    #define sv_initc mini_sv_from_cstr
+    #define sv_trimr mini_sv_trimr
+    #define sv_triml mini_sv_triml
+    #define sv_trim mini_sv_trim
+    #define sv_contains mini_sv_contains
+    #define sv_containsc mini_sv_contains_cstr
+    #define sv_begins_withc mini_sv_begins_with_str
+    #define sv_ends_withc mini_sv_ends_with_str
+    #define sv_begins_with mini_sv_begins_with
+    #define sv_ends_with mini_sv_ends_with
+    #define sv_eq mini_sv_equals
+    #define sv_eqc mini_sv_equals_cstr
+    #define sv_substr mini_sv_substr
+    #define sv_to_str mini_sv_to_string
+    #define str_substr mini_string_substr
+#endif
+
 #if defined(__cplusplus)
 }
 #endif

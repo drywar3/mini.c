@@ -11,6 +11,8 @@ target = $(bin_dir)/lib$(libname).a
 c_compiler ?= clang
 cc_compiler ?= clang++
 
+flags = -lasan
+
 all: $(objects)
 	@mkdir -p $(bin_dir)
 	@$(AR) rcs $(target) $(objects)
