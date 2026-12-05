@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-Mini_Allocator mini_default_allocator ();
+extern Mini_Allocator mini_default_allocator();
 
 #if defined(__cplusplus)
 }

@@ -10,7 +10,7 @@ int main() {
 
     MINI_ASSERT(!mini_dba_has_leaks(&dba), "memory leak detected");
 
-    char *foreign_memory = malloc(100);
+    char *foreign_memory = (char*)malloc(100);
     MINI_ASSERT(mini_dba_is_foreign(&dba, foreign_memory), "memory should be foreign");
 
     // double-free test

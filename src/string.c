@@ -35,7 +35,16 @@ Mini_String mini_string_from_cstr (Mini_Allocator allocator, const char *s)
     return mini_string_build (allocator, "%s", s);
 }
 
-bool mini_string_equals (Mini_String one, Mini_String two);
+bool mini_string_equals (Mini_String one, Mini_String two)
+{
+    usize count_one = mini_string_count(one);
+    usize count_two = mini_string_count(two);
+
+    // different sizes. they cannot be the same.
+    if (count_one != count_two) return false;
+
+    return memcmp(one, two, count_one) == 0;
+}
 
 const char *mini_string_cstr (Mini_String string);
 
@@ -80,4 +89,12 @@ Mini_StringView mini_string_substr(Mini_String string, usize n, usize count) {
 
 void mini_string_destroy(Mini_String *string) {
     mini_array_destroy(*string);
+}
+
+void mini_string_clear(Mini_String *string)
+{
+    MINI_ASSERT(string != NULL, "invalid base pointer");
+    mini_array_clear(*string);
+    (*string)[0] = '\0';
+    MINI_ARRAY_HDR(*string)->count = 1; // one null-terminator
 }

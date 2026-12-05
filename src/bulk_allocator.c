@@ -10,14 +10,16 @@ Mini_BulkAllocator mini_bka_create(Mini_Allocator base) {
 }
 
 void mini_bka_destroy(Mini_BulkAllocator *blk) {
-    if (!blk) return;
+    if (!blk || !blk->allocations) return;
     for (size_t n = 0; n < mini_array_count(blk->allocations); ++n) {
         void *pointer = blk->allocations[n];
         if (pointer) {
             MINI_FREE(blk->base_allocator, pointer);
         }
     }
+
     mini_array_destroy(blk->allocations);
+    blk->allocations = NULL;
 }
 
 static void *__alloc(void *_blk, usize size, Mini_SourceLocation srcloc) {

@@ -1,4 +1,5 @@
 #include "mini.c/allocator.h"
+#include "mini.c/default_allocator.h"
 #include "mini.c/mini_def.h"
 #include <stdlib.h>
 

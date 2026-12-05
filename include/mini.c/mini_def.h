@@ -18,6 +18,9 @@ typedef uint16_t uint16;
 typedef uint32_t uint32;
 typedef uint64_t uint64;
 
+typedef float float32;
+typedef double float64;
+
 typedef size_t usize;
 typedef ptrdiff_t isize;
 
@@ -28,9 +31,15 @@ typedef ptrdiff_t isize;
         abort ();                                                              \
     } while (0)
 
-#define MINI_UNREACHABLE(msg, ...)                                             \
-    do {                                                                       \
-        fprintf (stderr, "%s:%d: unreachable: " msg "\n", __FILE__,          \
+#define MINI_TODO(msg, ...)                                         \
+    do {                                                            \
+        fprintf (stderr, "%s:%d: TODO: " msg "\n", __FILE__, \
+                 __LINE__, ##__VA_ARGS__);                          \
+        abort ();                                                   \
+    } while (0)
+
+#define MINI_UNREACHABLE(msg, ...) do {                                                                       \
+        fprintf (stderr, "%s:%d: unreachable: " msg "\n", __FILE__,            \
                  __LINE__, ##__VA_ARGS__);                                     \
         abort ();                                                              \
     } while (0)

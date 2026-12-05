@@ -1,12 +1,12 @@
 #ifndef MINI_C_STRING_VIEW_H
 #define MINI_C_STRING_VIEW_H
 
-#include "mini.c/mini_def.h"
 #include "mini.c/allocator.h"
+#include "mini.c/mini_def.h"
 #include "mini.c/string.h"
 
 #ifndef SVARG
-# define SVARG(sv) (int)sv.length, sv.data
+#define SVARG(sv) (int)sv.length, sv.data
 #endif
 
 #if defined(__cplusplus)
@@ -28,11 +28,16 @@ Mini_StringView mini_sv_trim(Mini_StringView sv);
 bool mini_sv_contains(Mini_StringView sv, char ch);
 bool mini_sv_contains_cstr(Mini_StringView sv, const char *str);
 
-bool mini_sv_begins_with(Mini_StringView sv, const char *prefix);
-bool mini_sv_ends_with(Mini_StringView sv, const char *suffix);
+bool mini_sv_begins_with_str(Mini_StringView sv, const char *prefix);
+bool mini_sv_ends_with_str(Mini_StringView sv, const char *suffix);
+
+bool mini_sv_begins_with(Mini_StringView sv, Mini_StringView prefix);
+bool mini_sv_ends_with(Mini_StringView sv, Mini_StringView suffix);
 
 bool mini_sv_equals(Mini_StringView sv1, Mini_StringView sv2);
 bool mini_sv_equals_cstr(Mini_StringView sv1, const char *str);
+
+Mini_StringView mini_sv_substr(Mini_StringView sv, usize n, usize length);
 
 Mini_String mini_sv_to_string(Mini_StringView sv, Mini_Allocator allocator);
 

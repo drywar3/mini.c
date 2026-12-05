@@ -34,6 +34,7 @@ void mini_string_append_string(Mini_String *string, const char *s);
 void mini_string_append_fmt(Mini_String *string, const char *fmt, ...);
 
 void mini_string_destroy(Mini_String *string);
+void mini_string_clear(Mini_String *string);
 
 usize mini_string_count(Mini_String string);
 
